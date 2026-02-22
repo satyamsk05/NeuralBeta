@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNB 5m Neural Advisor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://s3.tradingview.com/tv.js"></script>
+</head>
+
+<body>
+    <header class="glass-header">
+        <div class="logo-area">
+            <h1>Neural Beta <span class="v-tag">v3.0</span></h1>
+        </div>
+        <div class="header-status">
+            <div class="live-indicator">
+                <span class="dot pulse"></span> LIVE
+            </div>
+        </div>
+    </header>
+
+    <nav class="coin-nav">
+        <div class="coin-selector-pill">
+            <button class="coin-btn active" onclick="switchCoin('BTC')">
+                <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png" alt="BTC"> BTC
+            </button>
+            <button class="coin-btn" onclick="switchCoin('ETH')">
+                <img src="https://cryptologos.cc/logos/ethereum-eth-logo.png" alt="ETH"> ETH
+            </button>
+            <button class="coin-btn" onclick="switchCoin('BNB')">
+                <img src="https://cryptologos.cc/logos/binance-coin-bnb-logo.png" alt="BNB"> BNB
+            </button>
+            <button class="coin-btn" onclick="switchCoin('ZEC')">
+                <img src="https://cryptologos.cc/logos/zcash-zec-logo.png" alt="ZEC"> ZEC
+            </button>
+            <button class="coin-btn" onclick="switchCoin('PENGU')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x_vFpU8k4Qz-q-uG-v1i9v0T&s"
+                    alt="PENGU"> PENGU
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-dashboard">
+        <!-- Active Market Card -->
+        <div class="focus-card">
+            <div class="market-info">
+                <img src="https://cryptologos.cc/logos/binance-coin-bnb-logo.png" class="coin-logo-large"
+                    id="coin-logo">
+                <div class="title-section">
+                    <h2 id="coin-title">BNB / USDT</h2>
+                    <p class="subtitle">5-Minute Horizon</p>
+                </div>
+                <div class="price-display">
+                    <span id="live-price">$0.00</span>
+                    <span id="price-change">0.00%</span>
+                </div>
+            </div>
+
+            <div class="timer-belt">
+                <div class="timer-info">Next Round In</div>
+                <div id="countdown-time">00:00</div>
+            </div>
+
+            <div class="analysis-container">
+                <div class="ai-meta">
+                    <span class="ai-badge">Neural AI Signal</span>
+                    <span id="signal-time">--:-- --</span>
+                </div>
+
+                <div id="signal-display">
+                    <div class="signal-direction" id="signal-direction">WAIT</div>
+
+                    <div class="confidence-section">
+                        <div class="conf-header">
+                            <span>Accuracy</span>
+                            <span id="conf-text">0%</span>
+                        </div>
+                        <div class="conf-bar-bg">
+                            <div id="conf-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="indicator-row">
+                    <div class="ind-item">
+                        <span class="ind-label">RSI</span>
+                        <span id="ind-rsi" class="ind-val">--</span>
+                    </div>
+                    <div class="ind-item">
+                        <span class="ind-label">Trend</span>
+                        <span id="ind-trend" class="ind-val">--</span>
+                    </div>
+                    <div class="ind-item">
+                        <span class="ind-label">Volume</span>
+                        <span id="ind-vol" class="ind-val">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div id="tv-chart" style="width:100%; height:100%;"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="dock-actions">
+        <button class="btn-neural up" onclick="placeMockTrade('up')">PREDICT UP</button>
+        <button class="btn-neural down" onclick="placeMockTrade('down')">PREDICT DOWN</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
